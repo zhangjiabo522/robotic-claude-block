@@ -11,7 +11,7 @@
 ```bash
 curl -fL --proto '=https' --proto-redir '=https' \
   -o block_claude.sh \
-  'https://gh-proxy.com/https://raw.githubusercontent.com/zhangjiabo522/robotic-claude-block/main/block_claude.sh' \
+  'https://gh-proxy.com/https://github.com/zhangjiabo522/robotic-claude-block/raw/refs/heads/main/block_claude.sh' \
 && chmod +x block_claude.sh \
 && sudo ./block_claude.sh install --cn
 ```
@@ -21,7 +21,7 @@ GitHub 原站下载方式如下。
 ```bash
 curl -fL --proto '=https' --proto-redir '=https' \
   -o block_claude.sh \
-  'https://raw.githubusercontent.com/zhangjiabo522/robotic-claude-block/main/block_claude.sh' \
+  'https://github.com/zhangjiabo522/robotic-claude-block/raw/refs/heads/main/block_claude.sh' \
 && chmod +x block_claude.sh \
 && sudo ./block_claude.sh install --direct
 ```
@@ -32,7 +32,7 @@ curl -fL --proto '=https' --proto-redir '=https' \
 sudo install -d -m 0755 /usr/local/sbin \
 && curl -fL --proto '=https' --proto-redir '=https' \
   -o /tmp/block_claude.sh \
-  'https://gh-proxy.com/https://raw.githubusercontent.com/zhangjiabo522/robotic-claude-block/main/block_claude.sh' \
+  'https://gh-proxy.com/https://github.com/zhangjiabo522/robotic-claude-block/raw/refs/heads/main/block_claude.sh' \
 && sudo install -m 0755 /tmp/block_claude.sh /usr/local/sbin/block_claude.sh \
 && sudo /usr/local/sbin/block_claude.sh install --cn
 ```

@@ -7,7 +7,7 @@
 ```bash
 curl -fL --proto '=https' --proto-redir '=https' \
   -o block_claude.sh \
-  'https://gh-proxy.com/https://raw.githubusercontent.com/zhangjiabo522/robotic-claude-block/main/block_claude.sh' \
+  'https://gh-proxy.com/https://github.com/zhangjiabo522/robotic-claude-block/raw/refs/heads/main/block_claude.sh' \
 && chmod +x block_claude.sh \
 && sudo ./block_claude.sh install --cn
 ```
@@ -17,7 +17,7 @@ curl -fL --proto '=https' --proto-redir '=https' \
 ```bash
 curl -fL --proto '=https' --proto-redir '=https' \
   -o block_claude.sh \
-  'https://gh-proxy.com/https://raw.githubusercontent.com/zhangjiabo522/robotic-claude-block/main/block_claude.sh'
+  'https://gh-proxy.com/https://github.com/zhangjiabo522/robotic-claude-block/raw/refs/heads/main/block_claude.sh'
 chmod +x block_claude.sh
 ./block_claude.sh --help
 sudo ./block_claude.sh install --cn
