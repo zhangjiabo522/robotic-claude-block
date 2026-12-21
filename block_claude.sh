@@ -649,7 +649,10 @@ def enable_boot(cfg):
     if cfg['no_boot']: return
     if shutil.which('systemctl') and Path('/run/systemd/system').exists():
         atomic(UNIT,'[Unit]\nDescription=Claude Anthropic block v3 / Claude Anthropic 网络拦截\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=oneshot\nExecStart='+str(BIN)+' apply-local\nRemainAfterExit=yes\n\n[Install]\nWantedBy=multi-user.target\n',0o644)
-        run(['systemctl','daemon-reload']); run(['systemctl','enable','claude-block.service']); run(['systemctl','start','claude-block.service'])
+        run(['systemctl','daemon-reload'])
+        run(['systemctl','reset-failed','claude-block.service'],allow=True)
+        run(['systemctl','enable','claude-block.service'])
+        msg('已启用开机恢复服务，当前规则已在安装阶段应用','Boot restore enabled; current rules were applied during installation')
     else:
         atomic(RC,'#!/bin/sh\ncase "$1" in start|restart) exec '+str(BIN)+' apply-local;; stop) exec '+str(BIN)+' uninstall-firewall;; *) exit 0;; esac\n',0o755)
 
