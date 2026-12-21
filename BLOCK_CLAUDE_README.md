@@ -1,99 +1,67 @@
 # Claude / Anthropic Linux 一键拦截脚本
 
-脚本文件为 [`block_claude.sh`](block_claude.sh)。默认使用国内 GitHub Raw 镜像 `gh-proxy.com` 拉取仓库名单，同时直接获取 Anthropic 官方 `bots.json` 和 `/.well-known/sail` 动态 feed。脚本会校验下载内容，防止镜像返回错误页面或未经核对的地址。
+脚本为 [`block_claude.sh`](block_claude.sh)。原始项目作者为 **geri4（Harry Ying）**，上游地址是 [github.com/geri4/robotic](https://github.com/geri4/robotic)。
 
-## 安装
+## 复制即用
 
 ```bash
+curl -fL --proto '=https' --proto-redir '=https' \
+  -o block_claude.sh \
+  'https://gh-proxy.com/https://raw.githubusercontent.com/zhangjiabo522/robotic-claude-block/main/block_claude.sh' \
+&& chmod +x block_claude.sh \
+&& sudo ./block_claude.sh install --cn
+```
+
+脚本是单文件交付，不需要另外下载 `.py` 文件。启动时会自动安装缺失的 Python 3、curl 和 nftables，支持 apt、dnf、yum、pacman、apk、zypper。也可以先下载再检查。
+
+```bash
+curl -fL --proto '=https' --proto-redir '=https' \
+  -o block_claude.sh \
+  'https://gh-proxy.com/https://raw.githubusercontent.com/zhangjiabo522/robotic-claude-block/main/block_claude.sh'
 chmod +x block_claude.sh
-sudo ./block_claude.sh install
+./block_claude.sh --help
+sudo ./block_claude.sh install --cn
 ```
 
-脚本会自动选择可用的 `nftables`，没有 nftables 时使用 `iptables` + `ip6tables`。
+## 功能
 
-默认行为如下：
+- nftables 或 iptables 加 ip6tables
+- ClaudeBot、Claude-SearchBot、Claude-User、Claude-Agent 特征
+- Claude/Anthropic User-Agent、Referer、Origin 匹配
+- Nginx 全部 `server` 块和 Apache 虚拟主机
+- IPv4、IPv6、CIDR 和官方动态地址
+- 中英双语 HTTP 403 页面
+- 国内 Raw 镜像和离线内置快照
+- systemd 或 init 开机恢复
+- 原子替换、配置校验、失败回滚
 
-- 拦截仓库 IP、ClaudeBot、Claude-User、Claude-SearchBot 和 Claude-Agent 官方地址
-- 自动识别 Nginx 或 Apache，并只在正确的 `http`、`server` 或 Apache 配置上下文写入标记块
-- 匹配 Claude/Anthropic User-Agent、Referer、Origin 时返回中英双语 HTTP 403 页面
-- 其他端口对名单 IP 丢弃
-- 保存状态到 `/etc/claude-block`
-- systemd 系统启用开机恢复
-- 重复执行安全更新规则，不重复植入配置，更新失败时回滚已写入的网页配置
-
-## 国内服务器镜像
-
-默认镜像为：
-
-```text
-https://gh-proxy.com/https://raw.githubusercontent.com
-```
-
-自定义 Raw 镜像基址。脚本会在基址后追加 `geri4/robotic/main/data/ips.txt`：
+## 常用命令
 
 ```bash
-sudo MIRROR_BASE=https://YOUR-MIRROR.example ./block_claude.sh update
-
-# 或使用命令参数
-sudo ./block_claude.sh update --mirror https://YOUR-MIRROR.example
-```
-
-只使用离线内置快照：
-
-```bash
-sudo ./block_claude.sh install --offline
-```
-
-直接访问 GitHub：
-
-```bash
-sudo ./block_claude.sh install --direct
-```
-
-## 常用选项
-
-```bash
-# 只安装 IP 防火墙，不修改 Nginx/Apache
-sudo ./block_claude.sh install --firewall-only
-
-# 所有端口都丢弃名单 IP，80/443 不返回网页
-sudo ./block_claude.sh install --strict
-
-# 把 DNS 名单中的第三方依赖域名也作为 Referer/Origin 拦截项
-sudo ./block_claude.sh install --all-domains
-
-# 添加自定义来源域名，每行一个
-sudo ./block_claude.sh update --domains domains.txt
-
-# 查看、检查、更新、卸载
 sudo ./block_claude.sh status
 sudo ./block_claude.sh test
-sudo ./block_claude.sh update
+sudo ./block_claude.sh update --cn
+sudo ./block_claude.sh install --offline
+sudo ./block_claude.sh install --firewall-only
+sudo ./block_claude.sh install --strict
+sudo ./block_claude.sh install --all-domains
+sudo ./block_claude.sh uninstall-firewall
 sudo ./block_claude.sh uninstall
 ```
 
-`--strict` 与双语页面互斥。要让浏览器收到双语拦截页，保留默认模式并使用 Nginx 或 Apache。IP 层拦截只能丢弃连接，不能在连接已经被丢弃后再返回页面。脚本不会把代理、转发或出站流量加入主机输入规则。
+默认模式会让 Web 服务返回双语 403 页面。`--strict` 会让所有端口直接丢弃名单 IP。
 
-## 离线预览
+## 国内镜像
 
-不会修改系统：
+```bash
+sudo MIRROR_BASE=https://YOUR-MIRROR.example ./block_claude.sh update
+sudo ./block_claude.sh update --mirror https://YOUR-MIRROR.example
+```
+
+## 预览
 
 ```bash
 ./block_claude.sh preview /tmp/claude-preview --offline
 ```
 
-预览目录包含 `firewall.nft`、`ipv4.restore`、`ipv6.restore`、`nginx-http.inc`、`nginx-server.inc`、`apache.inc`、`prefixes.txt` 和 `domains.txt`。
-
-## 兼容性
-
-脚本使用 Python 3.8+、curl、nftables 或 iptables。适用于常见 Debian/Ubuntu、RHEL/CentOS/Rocky/Alma、Fedora、Arch 等 Linux 环境。网页配置会先测试，失败时回滚已经写入的配置。若缺少 curl，可用 `--offline` 使用脚本内置快照。
-
-脚本只修改自己创建的标记块、`claude_block_v2` nft 表或 `CLAUDE_BLOCK_V2` iptables 链。配置文件使用临时文件和原子替换，并拒绝符号链接路径。卸载会移除这些内容，不会清空用户其他防火墙规则。`uninstall-firewall` 仅暂停 IP 层规则并保留网页配置。
-
-## 数据来源
-
-- [robotic 仓库](https://github.com/geri4/robotic)
-- [Claude crawler feed](https://claude.com/crawling/bots.json)
-- [Claude Agent sail feed](https://claude.com/.well-known/sail)
-- [Anthropic IP 地址文档](https://platform.claude.com/docs/en/api/ip-addresses)
-- [Claude Desktop 网络要求](https://code.claude.com/docs/en/desktop#network-access-requirements)
+预览目录包括 nftables、iptables、Nginx、Apache、域名和地址文件。

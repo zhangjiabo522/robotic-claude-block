@@ -1,76 +1,122 @@
-# Robotic
+# Claude / Anthropic Linux 拦截工具
 
-Block known Anthropic source networks (registered ASNs and published crawler/service addresses) with nftables or Cloudflare.
+这是一个基于 [geri4/robotic](https://github.com/geri4/robotic) 的 Linux 一键拦截扩展。
 
-## Why This Exists
+原始项目作者是 **geri4（Harry Ying）**。原仓库中的 IP 名单、nftables 规则和 Cloudflare 导出继续保留，本仓库新增双语安装脚本和域名、IP、ASN 盘点资料。
 
-From https://github.com/the-shop/mitnc/tree/main#why-this-exists
-> On December 18, 2026, Anthropic announced ([*Expanding our safeguards on AI research*](https://www.anthropic.com/news/expanding-safeguards-ai-research)) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.
->
-> Public builders should not have to donate code, research, benchmarks, or prose to a lab that restricts public AI R&D while keeping its own internal research models unrestricted.
+## 直接下载并安装
 
-## Plaintext
+国内服务器可以复制下面整段命令。脚本是单文件交付，不需要另外下载 `.py` 文件。启动时会自动安装缺失的 Python 3、curl 和 nftables，支持 apt、dnf、yum、pacman、apk、zypper。
 
-[data/ips.txt](data/ips.txt)
-
-## nftables
-
-Review [anthropic.nft](anthropic.nft), then load it:
-
-```sh
-sudo nft --check --file anthropic.nft
-sudo nft --file anthropic.nft
+```bash
+curl -fL --proto '=https' --proto-redir '=https' \
+  -o block_claude.sh \
+  'https://gh-proxy.com/https://raw.githubusercontent.com/zhangjiabo522/robotic-claude-block/main/block_claude.sh' \
+&& chmod +x block_claude.sh \
+&& sudo ./block_claude.sh install --cn
 ```
 
-This replaces only `inet block_anthropic`, leaving other tables intact. It
-filters all host-input ports/protocols, including replies from blocked addresses,
-but not forwarded traffic. Keep a rollback path.
+GitHub 原站下载方式如下。
 
-For persistence, copy the file to `/etc/nftables.d/anthropic.nft` and add this to
-your existing nftables configuration after any reset commands:
-
-```nft
-include "/etc/nftables.d/anthropic.nft"
+```bash
+curl -fL --proto '=https' --proto-redir '=https' \
+  -o block_claude.sh \
+  'https://raw.githubusercontent.com/zhangjiabo522/robotic-claude-block/main/block_claude.sh' \
+&& chmod +x block_claude.sh \
+&& sudo ./block_claude.sh install --direct
 ```
 
-To uninstall, remove the include and run:
+直接安装到 `/usr/local/sbin` 可以使用下面的命令。
 
-```sh
-sudo nft delete table inet block_anthropic
+```bash
+sudo install -d -m 0755 /usr/local/sbin \
+&& curl -fL --proto '=https' --proto-redir '=https' \
+  -o /tmp/block_claude.sh \
+  'https://gh-proxy.com/https://raw.githubusercontent.com/zhangjiabo522/robotic-claude-block/main/block_claude.sh' \
+&& sudo install -m 0755 /tmp/block_claude.sh /usr/local/sbin/block_claude.sh \
+&& sudo /usr/local/sbin/block_claude.sh install --cn
 ```
 
-## Cloudflare
+## 常用命令
 
-Create a **WAF custom rule**, paste
-[rule-inline.txt](cloudflare/rule-inline.txt) into the Expression Editor, choose
-**Block**, and deploy. It covers all proxied hostnames in the zone unless you
-add a hostname condition.
+```bash
+# 查看当前状态
+sudo ./block_claude.sh status
 
-Alternatively, use a reusable IP list:
+# 检查防火墙与网站配置
+sudo ./block_claude.sh test
 
-1. Create an account-level custom **IP** list named `anthropic_sources`.
-2. Import [sources.csv](cloudflare/sources.csv), without a header.
-3. Create a WAF custom rule using [rule.txt](cloudflare/rule.txt), with action **Block**.
+# 更新仓库名单、ClaudeBot 和 Claude-Agent 地址
+sudo ./block_claude.sh update --cn
 
-CSV imports add/update entries; remove withdrawn addresses explicitly when
-refreshing. List quotas depend on your plan. If the inline rule exceeds
-Cloudflare's size limit, use the list-backed rule.
+# 网络受限时使用内置快照
+sudo ./block_claude.sh install --offline
 
-## Update
+# 只启用 IP 防火墙，不修改 Nginx 或 Apache
+sudo ./block_claude.sh install --firewall-only
 
-Local updates require Python 3.10+ and curl:
+# 所有端口都丢弃名单 IP
+sudo ./block_claude.sh install --strict
 
-```sh
-python3 data/update.py
+# 同时拦截 DNS 盘点中的第三方来源域名
+sudo ./block_claude.sh install --all-domains
+
+# 暂停 IP 层规则，保留网站配置和本地状态
+sudo ./block_claude.sh uninstall-firewall
+
+# 删除本工具创建的防火墙、网页配置和开机服务
+sudo ./block_claude.sh uninstall
 ```
 
-Refreshes [data/anthropic.json](data/anthropic.json) and all exports; applies no
-firewall changes. Source URLs and timestamps are recorded in the JSON. Review
-the diff before deploying. Use `--render` to regenerate from local data or
-`--check` to check export consistency without fetching.
+默认模式下，Nginx 和 Apache 会匹配 Claude/Anthropic User-Agent、Referer、Origin 以及名单 IP，并返回中英双语 HTTP 403 页面。没有检测到 Web 服务时，名单 IP 会在所有端口丢弃。
 
-## Claude / Anthropic 双语 Linux 拦截脚本
+## 国内镜像
 
-新增 [`block_claude.sh`](block_claude.sh)，支持 nftables、iptables、Nginx、Apache、IPv4/IPv6、Claude 爬虫特征、Referer/Origin 域名匹配、国内 Raw 镜像和双语 403 页面。使用说明见 [`BLOCK_CLAUDE_README.md`](BLOCK_CLAUDE_README.md)，盘点快照见 [`docs/claude_domain_report.md`](docs/claude_domain_report.md)。
+脚本默认使用下面的 Raw 镜像获取仓库名单。
 
-本项目原作者为 **geri4（Harry Ying）**，上游地址为 <https://github.com/geri4/robotic>。扩展文件保留原始作者署名。
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com
+```
+
+自定义镜像需要提供 Raw 基址，脚本会自动追加 `geri4/robotic/main/data/ips.txt`。
+
+```bash
+sudo MIRROR_BASE=https://YOUR-MIRROR.example ./block_claude.sh update
+sudo ./block_claude.sh update --mirror https://YOUR-MIRROR.example
+```
+
+镜像内容会先进行格式检查。镜像返回错误页面或地址内容异常时，脚本保留已保存的名单或使用内置快照。
+
+## 预览配置
+
+预览不会修改系统。
+
+```bash
+./block_claude.sh preview /tmp/claude-preview --offline
+find /tmp/claude-preview -maxdepth 1 -type f -print
+```
+
+## 文件说明
+
+- [`block_claude.sh`](block_claude.sh) 双语一键安装脚本
+- [`BLOCK_CLAUDE_README.md`](BLOCK_CLAUDE_README.md) 脚本详细说明
+- [`docs/claude_domain_report.md`](docs/claude_domain_report.md) 域名、IP、ASN 盘点报告
+- [`docs/claude_domain_inventory.csv`](docs/claude_domain_inventory.csv) 域名 DNS 和 ASN CSV
+- [`docs/claude_dns_inventory.json`](docs/claude_dns_inventory.json) 完整 DNS/IP/ASN JSON
+- [`docs/claude_bots.json`](docs/claude_bots.json) 官方 ClaudeBot 地址
+- [`docs/claude_sail.toml`](docs/claude_sail.toml) 官方 Claude Sail 地址
+- [`ATTRIBUTION.md`](ATTRIBUTION.md) 原作者署名与上游说明
+
+## 数据来源
+
+- [geri4/robotic](https://github.com/geri4/robotic)
+- [Claude crawler feed](https://claude.com/crawling/bots.json)
+- [Claude Sail feed](https://claude.com/.well-known/sail)
+- [Claude Platform IP addresses](https://platform.claude.com/docs/en/api/ip-addresses)
+- [Claude Desktop network requirements](https://code.claude.com/docs/en/desktop#network-access-requirements)
+
+## 兼容性
+
+脚本需要 Python 3.8 或更高版本。首次安装会自动补齐 Python 3、curl 和防火墙工具。支持常见 Debian、Ubuntu、RHEL、CentOS、Rocky、Alma、Fedora、Arch、Alpine 和 openSUSE 系统。
+
+配置只写入本工具创建的标记块、`claude_block_v2` nftables 表或 `CLAUDE_BLOCK_V2` iptables 链。网站配置会先校验，失败时回滚已写入内容。

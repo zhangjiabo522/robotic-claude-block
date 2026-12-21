@@ -5,8 +5,31 @@
 set -eu
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export PATH
+
+install_python() {
+    if [ "$(id -u)" -eq 0 ]; then SUDO=""; else
+        if command -v sudo >/dev/null 2>&1; then SUDO=sudo
+        else echo '需要 root 或 sudo 安装 Python / root or sudo is required to install Python' >&2; exit 1
+        fi
+    fi
+    echo '正在自动安装 Python 3 / Installing Python 3 automatically'
+    if command -v apt-get >/dev/null 2>&1; then
+        $SUDO apt-get update
+        $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y python3
+    elif command -v dnf >/dev/null 2>&1; then $SUDO dnf install -y python3
+    elif command -v yum >/dev/null 2>&1; then $SUDO yum install -y python3
+    elif command -v pacman >/dev/null 2>&1; then $SUDO pacman -Sy --noconfirm python
+    elif command -v apk >/dev/null 2>&1; then $SUDO apk add python3
+    elif command -v zypper >/dev/null 2>&1; then $SUDO zypper --non-interactive install python3
+    else echo '未识别包管理器，请手动安装 Python 3.8+ / Package manager not recognized, install Python 3.8+ manually' >&2; exit 1
+    fi
+}
+
 if ! command -v python3 >/dev/null 2>&1 || ! python3 -I -c 'import sys;sys.exit(sys.version_info<(3,8))'; then
-    echo '请先安装 Python 3.8+ / Please install Python 3.8 or later' >&2
+    install_python
+fi
+if ! command -v python3 >/dev/null 2>&1 || ! python3 -I -c 'import sys;sys.exit(sys.version_info<(3,8))'; then
+    echo 'Python 3.8+ 自动安装失败 / Automatic Python 3.8+ installation failed' >&2
     exit 1
 fi
 exec python3 -I -X utf8 - "$0" "$@" <<'CLAUDE_BLOCK_PY'
@@ -589,6 +612,33 @@ def ensure_root():
     if os.geteuid()!=0: fail('请使用 root 执行','Run this command as root')
     if sys.version_info<(3,8): fail('需要 Python 3.8+','Python 3.8+ is required')
 
+def install_packages(packages):
+    if not packages: return
+    if os.geteuid()!=0: fail('自动安装依赖需要 root','Root is required to install dependencies')
+    msg('正在自动安装依赖','Installing missing dependencies',','.join(packages))
+    if shutil.which('apt-get'):
+        run(['apt-get','update'],limit=180)
+        run(['apt-get','install','-y']+packages,limit=180)
+    elif shutil.which('dnf'): run(['dnf','install','-y']+packages,limit=180)
+    elif shutil.which('yum'): run(['yum','install','-y']+packages,limit=180)
+    elif shutil.which('pacman'): run(['pacman','-Sy','--noconfirm']+packages,limit=180)
+    elif shutil.which('apk'): run(['apk','add']+packages,limit=180)
+    elif shutil.which('zypper'): run(['zypper','--non-interactive','install']+packages,limit=180)
+    else: fail('未识别 Linux 包管理器','Linux package manager not recognized')
+
+def ensure_dependencies(cfg,offline):
+    packages=[]
+    if not offline and not shutil.which('curl'): packages.append('curl')
+    if cfg['backend']=='nft' and not shutil.which('nft'):
+        packages.append('nftables')
+    elif cfg['backend']=='auto' and not shutil.which('nft') and not all(shutil.which(c) for c in ('iptables','ip6tables','iptables-restore','ip6tables-restore')):
+        packages.append('nftables')
+    elif cfg['backend']=='iptables' and not all(shutil.which(c) for c in ('iptables','ip6tables','iptables-restore','ip6tables-restore')):
+        packages.append('iptables')
+    # Package names are shared by the supported package-manager families.
+    if packages: install_packages(sorted(set(packages)))
+    if not offline and not shutil.which('curl'): fail('curl 自动安装失败','Automatic curl installation failed')
+
 def write_state(cfg,dates,data,nets,webinfo,bk,ports,servers,web_paths):
     state={'version':3,'updated_at':utc(),'config':cfg,'dates':dates,'lists':data,'nets':nets,'backend':bk,
            'exceptions':ports,'web':webinfo,'servers':servers,'web_paths':web_paths,
@@ -604,7 +654,7 @@ def enable_boot(cfg):
         atomic(RC,'#!/bin/sh\ncase "$1" in start|restart) exec '+str(BIN)+' apply-local;; stop) exec '+str(BIN)+' uninstall-firewall;; *) exit 0;; esac\n',0o755)
 
 def install():
-    old=load_old(); cfg,off=options(old); data,dates=lists(cfg,off,old); nets=compute(data); protect_admin(nets)
+    old=load_old(); cfg,off=options(old); ensure_dependencies(cfg,off); data,dates=lists(cfg,off,old); nets=compute(data); protect_admin(nets)
     bk=backend(cfg['backend']); exceptions=[] if cfg['strict'] or cfg['web']=='none' else (cfg['ports'] or [80,443])
     old_backend=old.get('backend'); old_found=inspect_fw(old_backend,True) if old_backend else ([False] if bk=='nft' else [False,False])
     cfg['backend']=bk
