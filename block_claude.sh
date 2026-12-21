@@ -422,9 +422,18 @@ def web_servers(cfg):
     chosen=cfg['web']
     servers={}
     if chosen=='none': return servers
-    nginx=cfg['nginx_conf'] or '/etc/nginx/nginx.conf'
+    nginx_candidates=[cfg['nginx_conf']] if cfg['nginx_conf'] else [
+        '/etc/nginx/nginx.conf',
+        '/www/server/nginx/conf/nginx.conf',
+        '/usr/local/nginx/conf/nginx.conf',
+        '/usr/local/openresty/nginx/conf/nginx.conf',
+        '/opt/openresty/nginx/conf/nginx.conf',
+    ]
+    nginx=next((p for p in nginx_candidates if p and Path(p).is_file()),nginx_candidates[0])
     apache=cfg['apache_conf'] or next((p for p in ['/etc/apache2/apache2.conf','/etc/httpd/conf/httpd.conf','/etc/apache2/httpd.conf','/etc/httpd/conf/httpd.conf','/usr/local/apache2/conf/httpd.conf'] if Path(p).is_file()),'')
-    for web,path,commands in [('nginx',nginx,['nginx']),('apache',apache,['apache2ctl','apachectl','httpd','apache2'])]:
+    nginx_bins=['nginx','/www/server/nginx/sbin/nginx','/usr/local/nginx/sbin/nginx','/usr/local/openresty/nginx/sbin/nginx']
+    nginx_cmd=next((shutil.which(c) or c for c in nginx_bins if (('/' in c and os.access(c,os.X_OK)) or shutil.which(c))),None)
+    for web,path,commands in [('nginx',nginx,[nginx_cmd] if nginx_cmd else []),('apache',apache,['apache2ctl','apachectl','httpd','apache2'])]:
         if chosen not in ('auto','both',web): continue
         cmd=next((exe for exe in commands if shutil.which(exe)),None)
         if cmd and path and Path(path).is_file():
