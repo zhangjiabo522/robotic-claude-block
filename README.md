@@ -68,3 +68,9 @@ Refreshes [data/anthropic.json](data/anthropic.json) and all exports; applies no
 firewall changes. Source URLs and timestamps are recorded in the JSON. Review
 the diff before deploying. Use `--render` to regenerate from local data or
 `--check` to check export consistency without fetching.
+
+## Claude / Anthropic 双语 Linux 拦截脚本
+
+新增 [`block_claude.sh`](block_claude.sh)，支持 nftables、iptables、Nginx、Apache、IPv4/IPv6、Claude 爬虫特征、Referer/Origin 域名匹配、国内 Raw 镜像和双语 403 页面。使用说明见 [`BLOCK_CLAUDE_README.md`](BLOCK_CLAUDE_README.md)，盘点快照见 [`docs/claude_domain_report.md`](docs/claude_domain_report.md)。
+
+本项目原作者为 **geri4（Harry Ying）**，上游地址为 <https://github.com/geri4/robotic>。扩展文件保留原始作者署名。

@@ -1,0 +1,25 @@
+source_set,asn,asn_name,prefix,notes,observed_at,source
+registered-anthropic-asn,AS4167,AP-2440-4167,,,2026-12-19T16:00:00Z,data/anthropic.json
+registered-anthropic-asn,AS60808,AP-2440-60808,209.249.57.0/24,,2026-12-19T16:00:00Z,data/anthropic.json
+registered-anthropic-asn,AS399358,ANTHROPIC,160.79.104.0/23,,2026-12-19T16:00:00Z,data/anthropic.json
+registered-anthropic-asn,AS399358,ANTHROPIC,2607:6bc0::/48,,2026-12-19T16:00:00Z,data/anthropic.json
+registered-anthropic-asn,AS399358,ANTHROPIC,2607:6bc0:11::/48,,2026-12-19T16:00:00Z,data/anthropic.json
+registered-anthropic-asn,AS400243,ANTHROPIC-2,,,2026-12-19T16:00:00Z,data/anthropic.json
+registered-anthropic-asn,AS401551,ANTHROPIC-3,,,2026-12-19T16:00:00Z,data/anthropic.json
+crawler,AS16509,"AMAZON-02 - Amazon.com, Inc.",216.73.216.0/22,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.162.230.222/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.162.244.71/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.162.191.81/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.162.86.102/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,136.79.143.251/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,136.83.20.215/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.162.111.78/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.162.90.102/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.162.27.34/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.152.124.140/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.153.21.190/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.186.252.4/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,34.162.153.71/32,,,claude.com/crawling/bots.json
+crawler,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,153.61.208.192/27,,,claude.com/crawling/bots.json
+service,AS396982,GOOGLE-CLOUD-PLATFORM - Google LLC,153.61.208.0/20,,,platform.claude.com/docs/en/api/ip-addresses
+service,AS399358,"ANTHROPIC - Anthropic, PBC",160.79.104.0/21,,,platform.claude.com/docs/en/api/ip-addresses

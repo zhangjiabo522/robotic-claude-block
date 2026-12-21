@@ -1,0 +1,61 @@
+domain,category,role,A,AAAA,CNAME,ASNs,queried_at
+anthropic.com,first-party,first-party root,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+api.anthropic.com,first-party,Claude API,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+s-cdn.anthropic.com,first-party,Desktop CDN,34.54.194.141,,b-0.hexagon-cdn.com,AS396982,2026-12-21T20:39:17Z
+assets-proxy.anthropic.com,first-party,claude.ai/Desktop assets,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+mcp-proxy.anthropic.com,first-party,Claude.ai MCP connector proxy,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+a-api.anthropic.com,first-party-observed,observed first-party API hostname,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+a-cdn.anthropic.com,first-party-observed,observed first-party CDN hostname,34.36.57.103,,,AS396982,2026-12-21T20:39:17Z
+claude.ai,first-party,Claude web app/auth,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+a.claude.ai,first-party,Desktop CDN alias,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+assets.claude.ai,first-party,Desktop/MCP widget assets,34.120.108.227,,,AS396982,2026-12-21T20:39:17Z
+downloads.claude.ai,first-party,CLI/Desktop downloads,35.190.46.17,2600:1901:0:b25e::,,AS396982,2026-12-21T20:39:17Z
+releases.claude.com,first-party,Desktop update feed option,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+platform.claude.com,first-party,Console/auth,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+sso.claude.com,first-party,SSO,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+claude.com,first-party,Claude web/docs,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+claude.app,first-party,Desktop product domain,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+code.claude.com,first-party,Claude Code docs,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+bridge.claudeusercontent.com,first-party,Claude in Chrome bridge,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+claudeusercontent.com,first-party,artifact content root,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+www.claudeusercontent.com,first-party,artifact preview,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+claudemcpcontent.com,first-party,MCP App content root,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+www.anthropic.com,first-party,Anthropic web,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+docs.anthropic.com,first-party,Anthropic docs,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+support.claude.com,first-party,Claude support,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+status.anthropic.com,first-party,Anthropic status,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+www-cdn.anthropic.com,first-party-observed,Anthropic CDN observed in docs,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+assets.claude.com,first-party-observed,Anthropic/Claude document assets,160.79.104.10,2607:6bc0::10,,AS399358,2026-12-21T20:39:17Z
+statsig.anthropic.com,first-party,Official support page approved service host,,,,,2026-12-21T20:39:17Z
+hcaptcha.com,third-party-dependency,sign-in check,104.19.230.21 104.19.229.21,,,AS13335,2026-12-21T20:39:17Z
+challenges.cloudflare.com,third-party-dependency,browser check,104.18.95.41 104.18.94.41,2606:4700::6812:5e29 2606:4700::6812:5f29,,AS13335,2026-12-21T20:39:17Z
+storage.googleapis.com,third-party-dependency,plugin/install metadata,34.153.2.27 34.3.1.27 34.153.3.27 34.3.0.27 34.144.171.27 104.154.125.27 104.154.124.27 34.144.170.27,2607:f8b0:4023:c03::cf 2607:f8b0:4023:c06::cf,,AS15169 AS396982,2026-12-21T20:39:17Z
+registry.npmjs.org,third-party-dependency,npm/plugin installs,104.16.8.34 104.16.4.34 104.16.3.34 104.16.9.34 104.16.5.34 104.16.6.34 104.16.1.34 104.16.0.34 104.16.11.34 104.16.2.34 104.16.10.34 104.16.7.34,2606:4700::6810:922 2606:4700::6810:222 2606:4700::6810:322 2606:4700::6810:422 2606:4700::6810:522 2606:4700::6810:822 2606:4700::6810:622 2606:4700::6810:122 2606:4700::6810:722 2606:4700::6810:b22 2606:4700::6810:a22 2606:4700::6810:22,,AS13335,2026-12-21T20:39:17Z
+github.com,third-party-dependency,GitHub plugins/marketplaces,20.172.24.160,,,AS8075,2026-12-21T20:39:17Z
+api.github.com,third-party-dependency,PR/repository checks,172.182.252.137,,,AS8075,2026-12-21T20:39:17Z
+raw.githubusercontent.com,third-party-dependency,release notes,185.199.109.133 185.199.108.133 185.199.110.133 185.199.111.133,2606:50c0:8001::154 2606:50c0:8002::154 2606:50c0:8000::154 2606:50c0:8003::154,,AS54113,2026-12-21T20:39:17Z
+objects.githubusercontent.com,third-party-dependency,Python extension downloads,185.199.110.133 185.199.111.133 185.199.108.133 185.199.109.133,,,AS54113,2026-12-21T20:39:17Z
+http-intake.logs.us5.datadoghq.com,third-party-dependency,Claude Code telemetry,34.149.66.165,2600:1901:0:9e23::,,AS396982,2026-12-21T20:39:17Z
+browser-intake-us5-datadoghq.com,third-party-dependency,Claude Code error reports,34.149.66.163,2600:1901:0:5ae7::,,AS396982,2026-12-21T20:39:17Z
+formulae.brew.sh,third-party-dependency,Homebrew update checks,185.199.109.153 185.199.108.153 185.199.110.153 185.199.111.153,2606:50c0:8002::153 2606:50c0:8003::153 2606:50c0:8000::153 2606:50c0:8001::153,homebrew.github.io,AS54113,2026-12-21T20:39:17Z
+www.google.com,third-party-dependency,connector favicons,142.251.153.119 142.251.156.119 142.251.155.119 142.251.152.119 142.251.151.119 142.251.154.119 142.251.157.119 142.251.150.119,2001:4860:482c:7700:: 2001:4860:482d:7700:: 2001:4860:482a:7700:: 2001:4860:4827:7700:: 2001:4860:482b:7700:: 2001:4860:4826:7700:: 2001:4860:4828:7700:: 2001:4860:4829:7700::,,AS15169,2026-12-21T20:39:17Z
+gstatic.com,third-party-dependency,Google static assets root,142.251.34.67,2607:f8b0:4007:803::2003,,AS15169,2026-12-21T20:39:17Z
+fonts.googleapis.com,third-party-dependency,artifact fonts,192.179.30.95,2607:f8b0:4023:200f::5f,,AS15169,2026-12-21T20:39:17Z
+fonts.gstatic.com,third-party-dependency,artifact fonts,142.251.40.99,2607:f8b0:4007:817::2003,,AS15169,2026-12-21T20:39:17Z
+cdnjs.cloudflare.com,third-party-dependency,artifact libraries,104.17.24.14 104.17.25.14,2606:4700::6811:190e 2606:4700::6811:180e,,AS13335,2026-12-21T20:39:17Z
+cdn.jsdelivr.net,third-party-dependency,artifact libraries,151.101.1.229 151.101.65.229 151.101.129.229 151.101.193.229,2a04:4e42::485 2a04:4e42:200::485 2a04:4e42:400::485 2a04:4e42:600::485,jsdelivr.map.fastly.net,AS54113,2026-12-21T20:39:17Z
+cdn.tailwindcss.com,third-party-dependency,artifact libraries,104.26.2.143 104.26.3.143 172.67.68.11,2606:4700:20::ac43:440b 2606:4700:20::681a:28f 2606:4700:20::681a:38f,,AS13335,2026-12-21T20:39:17Z
+code.jquery.com,third-party-dependency,artifact libraries,151.101.129.155 151.101.193.155 151.101.1.155 151.101.65.155,2a04:4e42:200::411 2a04:4e42:600::411 2a04:4e42::411 2a04:4e42:400::411,,AS54113,2026-12-21T20:39:17Z
+unpkg.com,third-party-dependency,artifact libraries,104.18.0.22 104.18.1.22,2606:4700::6812:116 2606:4700::6812:16,,AS13335,2026-12-21T20:39:17Z
+cdn.plot.ly,third-party-dependency,artifact libraries,151.101.66.217 151.101.130.217 151.101.194.217 151.101.2.217,,osff.map.fastly.net,AS54113,2026-12-21T20:39:17Z
+npmjs.com,third-party-dependency,package manager,104.17.135.117 104.17.134.117,2606:4700::6811:8675 2606:4700::6811:8775,,AS13335,2026-12-21T20:39:17Z
+npmjs.org,third-party-dependency,package manager,104.16.11.34 104.16.2.34 104.16.1.34 104.16.3.34 104.16.5.34 104.16.6.34 104.16.4.34 104.16.9.34 104.16.0.34 104.16.7.34 104.16.10.34 104.16.8.34,2606:4700::6810:122 2606:4700::6810:322 2606:4700::6810:522 2606:4700::6810:622 2606:4700::6810:a22 2606:4700::6810:b22 2606:4700::6810:722 2606:4700::6810:222 2606:4700::6810:422 2606:4700::6810:22 2606:4700::6810:822 2606:4700::6810:922,,AS13335,2026-12-21T20:39:17Z
+pypi.org,third-party-dependency,package manager,151.101.0.223 151.101.64.223 151.101.128.223 151.101.192.223,2a04:4e42::223 2a04:4e42:200::223 2a04:4e42:400::223 2a04:4e42:600::223,,AS54113,2026-12-21T20:39:17Z
+files.pythonhosted.org,third-party-dependency,package manager,151.101.192.223 151.101.0.223 151.101.64.223 151.101.128.223,2a04:4e42:200::223 2a04:4e42:400::223 2a04:4e42:600::223 2a04:4e42::223,dualstack.python.map.fastly.net,AS54113,2026-12-21T20:39:17Z
+pythonhosted.org,third-party-dependency,package manager,151.101.64.223 151.101.128.223 151.101.0.223 151.101.192.223,2a04:4e42:600::223 2a04:4e42:200::223 2a04:4e42:400::223 2a04:4e42::223,,AS54113,2026-12-21T20:39:17Z
+crates.io,third-party-dependency,package manager,151.101.130.137 151.101.2.137 151.101.66.137 151.101.194.137,2a04:4e42::649 2a04:4e42:600::649 2a04:4e42:400::649 2a04:4e42:200::649,,AS54113,2026-12-21T20:39:17Z
+index.crates.io,third-party-dependency,package manager,151.101.2.137 151.101.66.137 151.101.130.137 151.101.194.137,2a04:4e42::649 2a04:4e42:200::649 2a04:4e42:400::649 2a04:4e42:600::649,fastly-index.crates.io,AS54113,2026-12-21T20:39:17Z
+static.crates.io,third-party-dependency,package manager,151.101.130.137 151.101.194.137 151.101.2.137 151.101.66.137,2a04:4e42:200::649 2a04:4e42:400::649 2a04:4e42:600::649 2a04:4e42::649,fastly-static.crates.io,AS54113,2026-12-21T20:39:17Z
+archive.ubuntu.com,third-party-dependency,VM OS updates,91.189.90.11 91.189.92.22 91.189.92.23 91.189.90.13 91.189.91.81 91.189.90.12 185.125.190.83 91.189.91.82 91.189.92.24 185.125.190.81 91.189.91.83 185.125.190.82,2a06:bc80:10:1000::1fd 2620:2d:4000:1::102 2a06:bc80:0:1000::16 2620:2d:4002:1::103 2a06:bc80:0:1000::18 2620:2d:4000:1::101 2620:2d:4000:1::103 2620:2d:4002:1::101 2620:2d:4002:1::102 2a06:bc80:0:1000::17 2a06:bc80:10:1000::1d6 2a06:bc80:10:1000::184,,AS41231,2026-12-21T20:39:17Z
+security.ubuntu.com,third-party-dependency,VM OS updates,91.189.92.23 91.189.92.24 91.189.91.81 185.125.190.82 185.125.190.83 185.125.190.81 91.189.91.82 91.189.91.83 91.189.92.22,2a06:bc80:0:1000::17 2620:2d:4002:1::101 2620:2d:4002:1::103 2a06:bc80:0:1000::16 2620:2d:4000:1::102 2a06:bc80:0:1000::18 2620:2d:4002:1::102 2620:2d:4000:1::103 2620:2d:4000:1::101,,AS41231,2026-12-21T20:39:17Z
+ports.ubuntu.com,third-party-dependency,VM OS updates,91.189.91.104 91.189.92.19 91.189.91.102 91.189.92.21 91.189.92.20 91.189.91.103,2620:2d:4002:1::10c 2a06:bc80:0:1000::15 2a06:bc80:0:1000::14 2620:2d:4002:1::10b 2620:2d:4002:1::10a 2a06:bc80:0:1000::13,,AS41231,2026-12-21T20:39:17Z
